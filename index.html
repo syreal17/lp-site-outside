@@ -250,53 +250,10 @@
         background: #e9e2d5;
       }
 
-      .hero-art::before,
-      .hero-art::after {
-        position: absolute;
-        width: 280px;
-        height: 280px;
-        border: 1px solid #d5ccbd;
-        border-radius: 50%;
-        content: "";
-      }
-
-      .hero-art::after {
-        width: 375px;
-        height: 375px;
-      }
-
-      .art-note {
-        position: absolute;
-        z-index: 1;
-        top: 22px;
-        left: 22px;
-        color: #727067;
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-      }
-
-      .art-star {
-        z-index: 1;
-        width: 118px;
-        height: 118px;
-        color: var(--blue);
-      }
-
-      .art-caption {
-        position: absolute;
-        right: 24px;
-        bottom: 20px;
-        left: 24px;
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        color: #5c5a53;
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: .05em;
-        text-transform: uppercase;
+      .hero-logo {
+        display: block;
+        width: min(100%, 360px);
+        height: auto;
       }
 
       .art-caption span:last-child {
@@ -340,7 +297,7 @@
 
       .work-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
       }
 
@@ -568,6 +525,10 @@
         .readings {
           padding-block: 57px 64px;
         }
+
+        .work-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 520px) {
@@ -618,21 +579,6 @@
 
         .hero-art {
           min-height: 265px;
-        }
-
-        .hero-art::before {
-          width: 220px;
-          height: 220px;
-        }
-
-        .hero-art::after {
-          width: 300px;
-          height: 300px;
-        }
-
-        .art-star {
-          width: 95px;
-          height: 95px;
         }
 
         .section-heading {
@@ -728,16 +674,8 @@
           </div>
         </div>
 
-        <div class="hero-art" role="img" aria-label="An eight-pointed north star at the center of concentric circles">
-          <span class="art-note">Latent Press · Est. in possibility</span>
-          <svg class="art-star" viewBox="0 0 120 120" aria-hidden="true">
-            <path fill="currentColor" d="M60 0 68 49 111 19 77 55 120 60 77 65 111 101 68 71 60 120 52 71 9 101 43 65 0 60 43 55 9 19 52 49z"/>
-            <circle cx="60" cy="60" r="5" fill="#bd4d30"/>
-          </svg>
-          <div class="art-caption">
-            <span>New forms of the written word</span>
-            <span>Vol. 001</span>
-          </div>
+        <div class="hero-art">
+          <img class="hero-logo" src="images/lp-logo.png" alt="Latent Press logo: a guiding star above an open book and the Latent Press wordmark.">
         </div>
       </section>
 
@@ -752,17 +690,23 @@
           </div>
 
           <div class="work-grid">
+            <a class="work-card" href="stories/bells-before-breakfast-revised.html">
+              <p class="eyebrow">Fantasy · Revised edition · 10 minute read</p>
+              <h3>Bells Before Breakfast</h3>
+              <p>A day of bells, bruised pears, and the quiet wonder of finding home in the ordinary.</p>
+              <span class="card-bottom"><strong>Read the story</strong><span>01 / 03 <span aria-hidden="true">↗</span></span></span>
+            </a>
             <a class="work-card" href="#a-room-for-the-unwritten">
               <p class="eyebrow">Essay · 5 minute read</p>
               <h3>A room for the unwritten</h3>
               <p>On language models, blank pages, and making space for the unexpected.</p>
-              <span class="card-bottom"><strong>Read the essay</strong><span>01 / 02 <span aria-hidden="true">↗</span></span></span>
+              <span class="card-bottom"><strong>Read the essay</strong><span>02 / 03 <span aria-hidden="true">↗</span></span></span>
             </a>
             <a class="work-card" href="#instructions-for-a-small-moon">
               <p class="eyebrow">Small fiction · 2 minute read</p>
               <h3>Instructions for a small moon</h3>
               <p>A field guide for anyone who has ever wanted to keep something impossible.</p>
-              <span class="card-bottom"><strong>Read the story</strong><span>02 / 02 <span aria-hidden="true">↗</span></span></span>
+              <span class="card-bottom"><strong>Read the story</strong><span>03 / 03 <span aria-hidden="true">↗</span></span></span>
             </a>
           </div>
         </div>
