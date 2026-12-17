@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f1e8">
+    <meta name="description" content="Latent Press is an AI-first publishing house for curious minds, unexpected ideas, and stories still finding their shape.">
+    <title>Latent Press — New forms of the written word</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f5f1e8;
+        --paper-dark: #ebe5d9;
+        --ink: #20231f;
+        --muted: #716f67;
+        --line: #d9d3c7;
+        --accent: #bd4d30;
+        --blue: #252e52;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", Arial, sans-serif;
+        --mono: "DM Mono", monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 32px;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 3;
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        transform: translateY(-160%);
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 64px));
+        margin-inline: auto;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .12em;
+        line-height: 1.6;
+        text-transform: uppercase;
+      }
+
+      .topline {
+        padding: 10px 20px;
+        background: var(--blue);
+        color: #f8f2e8;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .site-header {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-family: var(--serif);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -.055em;
+        text-decoration: none;
+      }
+
+      .wordmark-star {
+        width: 23px;
+        height: 23px;
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover,
+      .text-link:hover {
+        color: var(--accent);
+      }
+
+      .nav-links .nav-cta {
+        padding: 10px 15px;
+        border: 1px solid var(--ink);
+        transition: background .2s, color .2s;
+      }
+
+      .nav-links .nav-cta:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .hero {
+        display: grid;
+        min-height: 535px;
+        grid-template-columns: 1.04fr .96fr;
+        align-items: center;
+        gap: 68px;
+        padding-block: 70px 76px;
+      }
+
+      .hero-copy {
+        max-width: 550px;
+      }
+
+      .hero-copy .eyebrow {
+        margin-bottom: 20px;
+        color: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 500;
+      }
+
+      h1 {
+        max-width: 600px;
+        margin-bottom: 22px;
+        font-size: clamp(48px, 6vw, 75px);
+        letter-spacing: -.065em;
+        line-height: 1.03;
+      }
+
+      h1 em {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .hero-description {
+        max-width: 425px;
+        margin-bottom: 28px;
+        color: #5e5c55;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 23px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 47px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 17px;
+        background: var(--ink);
+        color: #fffaf0;
+        font-size: 13px;
+        text-decoration: none;
+        transition: background .2s;
+      }
+
+      .button:hover {
+        background: var(--accent);
+      }
+
+      .button svg,
+      .text-link svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 360px;
+        place-items: center;
+        overflow: hidden;
+        background: #e9e2d5;
+      }
+
+      .hero-art::before,
+      .hero-art::after {
+        position: absolute;
+        width: 280px;
+        height: 280px;
+        border: 1px solid #d5ccbd;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-art::after {
+        width: 375px;
+        height: 375px;
+      }
+
+      .art-note {
+        position: absolute;
+        z-index: 1;
+        top: 22px;
+        left: 22px;
+        color: #727067;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .art-star {
+        z-index: 1;
+        width: 118px;
+        height: 118px;
+        color: var(--blue);
+      }
+
+      .art-caption {
+        position: absolute;
+        right: 24px;
+        bottom: 20px;
+        left: 24px;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        color: #5c5a53;
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+      }
+
+      .art-caption span:last-child {
+        color: var(--accent);
+      }
+
+      .section-rule {
+        border-top: 1px solid var(--line);
+      }
+
+      .works {
+        padding-block: 68px 82px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading .eyebrow {
+        margin-bottom: 9px;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(32px, 4vw, 45px);
+        letter-spacing: -.05em;
+        line-height: 1.1;
+      }
+
+      .section-note {
+        max-width: 305px;
+        margin-bottom: 2px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .work-card {
+        display: flex;
+        min-height: 252px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 27px 29px 25px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        transition: border-color .2s, background .2s, transform .2s;
+      }
+
+      .work-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--accent);
+        background: #f8f5ee;
+      }
+
+      .work-card .eyebrow {
+        margin-bottom: 21px;
+      }
+
+      .work-card h3 {
+        max-width: 390px;
+        margin-bottom: 11px;
+        font-size: clamp(25px, 3vw, 34px);
+        letter-spacing: -.045em;
+        line-height: 1.13;
+      }
+
+      .work-card p:not(.eyebrow) {
+        max-width: 380px;
+        margin-bottom: 25px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .card-bottom {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+
+      .card-bottom strong {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .idea {
+        background: var(--blue);
+        color: #f5f1e8;
+      }
+
+      .idea-inner {
+        display: grid;
+        grid-template-columns: .8fr 1.2fr;
+        gap: 84px;
+        padding-block: 65px 76px;
+      }
+
+      .idea .eyebrow {
+        margin: 7px 0 12px;
+        color: #c4bcae;
+      }
+
+      .idea h2 {
+        max-width: 345px;
+        font-size: clamp(34px, 4.5vw, 50px);
+      }
+
+      .idea-copy {
+        max-width: 565px;
+        padding-top: 2px;
+      }
+
+      .idea-copy p {
+        margin-bottom: 17px;
+        color: #ddd7cc;
+        font-size: 14px;
+        line-height: 1.85;
+      }
+
+      .idea-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      .idea-copy strong {
+        color: #fffaf0;
+        font-weight: 600;
+      }
+
+      .readings {
+        padding-block: 82px 88px;
+      }
+
+      .reading {
+        max-width: 680px;
+        margin-inline: auto;
+        padding-top: 56px;
+        scroll-margin-top: 24px;
+      }
+
+      .reading + .reading {
+        margin-top: 62px;
+        border-top: 1px solid var(--line);
+      }
+
+      .reading .eyebrow {
+        margin-bottom: 13px;
+      }
+
+      .reading h3 {
+        margin-bottom: 12px;
+        font-size: clamp(34px, 5vw, 51px);
+        letter-spacing: -.055em;
+        line-height: 1.08;
+      }
+
+      .reading-dek {
+        margin-bottom: 28px;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: 19px;
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      .reading-body {
+        max-width: 625px;
+        font-family: var(--serif);
+        font-size: 17px;
+        line-height: 1.95;
+      }
+
+      .reading-body p {
+        margin-bottom: 19px;
+      }
+
+      .reading-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .reading-body .verse {
+        padding-left: 24px;
+        border-left: 1px solid var(--accent);
+        font-style: italic;
+        line-height: 2;
+      }
+
+      .colophon {
+        margin-top: 30px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: .04em;
+        line-height: 1.7;
+        text-transform: uppercase;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-inner {
+        display: flex;
+        min-height: 100px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-inner .wordmark {
+        font-size: 18px;
+      }
+
+      .footer-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      @media (max-width: 760px) {
+        .wrap {
+          width: min(100% - 40px, 560px);
+        }
+
+        .hero {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          gap: 38px;
+          padding-block: 55px 58px;
+        }
+
+        .hero-art {
+          min-height: 310px;
+        }
+
+        .idea-inner {
+          grid-template-columns: 1fr;
+          gap: 27px;
+          padding-block: 52px 57px;
+        }
+
+        .idea h2 {
+          max-width: 430px;
+        }
+
+        .works,
+        .readings {
+          padding-block: 57px 64px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .wrap {
+          width: calc(100% - 36px);
+        }
+
+        .topline {
+          font-size: 9px;
+        }
+
+        .nav {
+          min-height: 67px;
+        }
+
+        .wordmark {
+          font-size: 19px;
+        }
+
+        .nav-links {
+          gap: 16px;
+        }
+
+        .nav-links a {
+          font-size: 12px;
+        }
+
+        .nav-links .nav-cta {
+          padding: 8px 10px;
+        }
+
+        .nav-links a:nth-child(2) {
+          display: none;
+        }
+
+        .hero {
+          gap: 30px;
+          padding-top: 47px;
+        }
+
+        h1 {
+          font-size: clamp(46px, 14vw, 64px);
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        .hero-art {
+          min-height: 265px;
+        }
+
+        .hero-art::before {
+          width: 220px;
+          height: 220px;
+        }
+
+        .hero-art::after {
+          width: 300px;
+          height: 300px;
+        }
+
+        .art-star {
+          width: 95px;
+          height: 95px;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 13px;
+        }
+
+        .section-note {
+          max-width: 355px;
+        }
+
+        .work-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .work-card {
+          min-height: 228px;
+          padding: 23px 21px 21px;
+        }
+
+        .reading {
+          padding-top: 42px;
+        }
+
+        .reading + .reading {
+          margin-top: 46px;
+        }
+
+        .reading-body {
+          font-size: 16px;
+        }
+
+        .footer-inner {
+          min-height: 91px;
+        }
+
+        .footer-note {
+          max-width: 150px;
+          text-align: right;
+          line-height: 1.6;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topline">An independent press for an in-between kind of intelligence</div>
+
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="wordmark" href="#" aria-label="Latent Press home">
+          <svg class="wordmark-star" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor" d="M16 0 18.5 12.2 29.5 5.2 21.8 15 32 16 21.8 17 29.5 26.8 18.5 19.8 16 32 13.5 19.8 2.5 26.8 10.2 17 0 16 10.2 15 2.5 5.2 13.5 12.2z"/>
+          </svg>
+          Latent Press
+        </a>
+        <div class="nav-links">
+          <a href="#works">The works</a>
+          <a href="#about">The idea</a>
+          <a class="nav-cta" href="#works">Start reading <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A new kind of publishing house</p>
+          <h1 id="hero-title">A press for what we have yet to <em>imagine.</em></h1>
+          <p class="hero-description">
+            Latent Press is an AI-first publishing company exploring what happens when
+            human curiosity and machine imagination make things together.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#works">
+              Explore the works
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="text-link" href="#about">What does AI-first mean?</a>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="An eight-pointed north star at the center of concentric circles">
+          <span class="art-note">Latent Press · Est. in possibility</span>
+          <svg class="art-star" viewBox="0 0 120 120" aria-hidden="true">
+            <path fill="currentColor" d="M60 0 68 49 111 19 77 55 120 60 77 65 111 101 68 71 60 120 52 71 9 101 43 65 0 60 43 55 9 19 52 49z"/>
+            <circle cx="60" cy="60" r="5" fill="#bd4d30"/>
+          </svg>
+          <div class="art-caption">
+            <span>New forms of the written word</span>
+            <span>Vol. 001</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="works section-rule" id="works" aria-labelledby="works-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / The reading room</p>
+              <h2 id="works-title">Made here. Read anywhere.</h2>
+            </div>
+            <p class="section-note">Ideas, essays, and small fictions from the edge of the possible.</p>
+          </div>
+
+          <div class="work-grid">
+            <a class="work-card" href="#a-room-for-the-unwritten">
+              <p class="eyebrow">Essay · 5 minute read</p>
+              <h3>A room for the unwritten</h3>
+              <p>On language models, blank pages, and making space for the unexpected.</p>
+              <span class="card-bottom"><strong>Read the essay</strong><span>01 / 02 <span aria-hidden="true">↗</span></span></span>
+            </a>
+            <a class="work-card" href="#instructions-for-a-small-moon">
+              <p class="eyebrow">Small fiction · 2 minute read</p>
+              <h3>Instructions for a small moon</h3>
+              <p>A field guide for anyone who has ever wanted to keep something impossible.</p>
+              <span class="card-bottom"><strong>Read the story</strong><span>02 / 02 <span aria-hidden="true">↗</span></span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="idea" id="about" aria-labelledby="idea-title">
+        <div class="idea-inner wrap">
+          <div>
+            <p class="eyebrow">02 / The idea</p>
+            <h2 id="idea-title">AI-first.<br>Human by design.</h2>
+          </div>
+          <div class="idea-copy">
+            <p><strong>AI-first doesn’t mean people come second.</strong> It means we begin with the possibilities these tools open up: new ways to explore a subject, find a voice, and get from a glimmer of an idea to something worth sharing.</p>
+            <p>We treat generative AI as a creative collaborator, not an author on autopilot. People set the direction, make the choices, and take responsibility for what we publish. The technology can surprise us; care and editorial judgment give the work its shape.</p>
+            <p>We’re building a press to experiment in the open—and to make work that invites you to think, feel, and look twice.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="readings section-rule" aria-labelledby="readings-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 / Settle in</p>
+              <h2 id="readings-title">A couple of first pages.</h2>
+            </div>
+            <p class="section-note">Take your time. The reading room is open.</p>
+          </div>
+
+          <article class="reading" id="a-room-for-the-unwritten">
+            <p class="eyebrow">Essay · 5 minute read</p>
+            <h3>A room for the unwritten</h3>
+            <p class="reading-dek">On language models, blank pages, and making space for the unexpected.</p>
+            <div class="reading-body">
+              <p>A blank page is not empty. It is crowded with all the things you might put there. The first sentence knows this. It waits just outside the room, listening for a reason to come in.</p>
+              <p>Working with a language model feels a little like opening a window in that room. The air changes. Possibilities arrive before you have invited them: a phrase you would never have thought to write, a connection between two ideas you’d been keeping in separate drawers. Some of them are nonsense. Some are almost right. Now the page is crowded in a different way.</p>
+              <p>The important thing is what happens next. We read. We hesitate. We ask why that phrase, and not another? We keep a glimmer and let a dozen shiny distractions go. The machine is good at opening doors. It does not know which room we are trying to reach.</p>
+              <p>Perhaps a new kind of writing begins here: not with a solitary genius, nor with a machine confidently finishing our sentences, but with attention moving between the two. A prompt. A possibility. A person deciding. The conversation itself becomes a tool for finding out what we mean.</p>
+              <p>A blank page has always held more than one future. The new thing is that we can ask it to answer back. Then we get to decide what is worth keeping.</p>
+            </div>
+            <p class="colophon">Latent Press · Notes on making · First edition</p>
+          </article>
+
+          <article class="reading" id="instructions-for-a-small-moon">
+            <p class="eyebrow">Small fiction · 2 minute read</p>
+            <h3>Instructions for a small moon</h3>
+            <p class="reading-dek">A field guide for anyone who has ever wanted to keep something impossible.</p>
+            <div class="reading-body">
+              <p>Find your moon at the edge of the garden, where the lavender gets a little wild. It will be no bigger than an apricot and pale enough to mistake for the last light left in a teacup.</p>
+              <p>Approach without deciding what it is. This is the first rule.</p>
+              <p class="verse">Offer it a saucer of water. Do not be surprised when the water begins to tide. The moon is far from home, and homesickness has its own gravity.</p>
+              <p>For three nights, keep it near the window. Tell it the names of things it can see: chimney, blackbird, the upstairs light of a neighbour who reads late. On the fourth night, do not call it yours.</p>
+              <p>Open the window instead. Watch the little moon lift itself into the dark, carrying your house in its silver shine. In the morning, the lavender will lean a little toward the sky.</p>
+            </div>
+            <p class="colophon">Latent Press · Field notes from elsewhere · First edition</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner wrap">
+        <a class="wordmark" href="#" aria-label="Latent Press home">
+          <svg class="wordmark-star" viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor" d="M16 0 18.5 12.2 29.5 5.2 21.8 15 32 16 21.8 17 29.5 26.8 18.5 19.8 16 32 13.5 19.8 2.5 26.8 10.2 17 0 16 10.2 15 2.5 5.2 13.5 12.2z"/>
+          </svg>
+          Latent Press
+        </a>
+        <p class="footer-note">An independent press in the making.</p>
+      </div>
+    </footer>
+  </body>
+</html>
